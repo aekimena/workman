@@ -1,0 +1,15 @@
+export const screenNames = {
+  login: "login",
+  signUp: "signUP",
+  home: "home",
+  tabs: "tabs",
+  jobProgress: "jobProgress",
+  search: "search",
+  profile: "profile",
+  applications: "applications",
+  screens: "screens",
+  sentApplications: "sentApplications",
+  receivedApplications: "receivedApplications",
+  wallet: "wallet",
+  postJob: "postJob",
+} as const;

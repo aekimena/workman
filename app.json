@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "workman",
+    "name": "Workman",
     "slug": "workman",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/workman_logo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/workman_logo.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -20,10 +20,40 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.workman.android"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./src/assets/fonts/OpenSans-Bold.ttf",
+            "src/assets/fonts/OpenSans-Light.ttf",
+            "src/assets/fonts/OpenSans-Medium.ttf",
+            "src/assets/fonts/OpenSans-SemiBold.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/workman_logo.png",
+          "resizeMode": "contain",
+          "imageWidth": 300
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e5e2e261-df4a-4772-9694-52bb0c7a7b20"
+      }
+    },
+    "owner": "arinzemmanuel"
   }
 }
