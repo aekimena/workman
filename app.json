@@ -17,7 +17,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/workman_logo.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
@@ -44,8 +44,7 @@
         {
           "backgroundColor": "#ffffff",
           "image": "./assets/workman_logo.png",
-          "resizeMode": "contain",
-          "imageWidth": 300
+          "resizeMode": "contain"
         }
       ]
     ],
