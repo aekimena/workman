@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { useTheme } from "@rneui/themed";
 import { globalStyles } from "../constants/styles";
@@ -14,23 +14,14 @@ export const JobOverview = ({ item }: { item: JobOverviewProps }) => {
   const { theme } = useTheme();
   const { openJobSheet } = useJobSheet();
   return (
-    <Pressable
-      style={{
-        borderRadius: 20,
-        backgroundColor: theme.colors.white,
-        padding: 15,
-      }}
-    >
+    <Pressable style={styles.container}>
       <View style={{ ...globalStyles.flexRowBtw }}>
         <View style={{ ...globalStyles.flexRow, gap: 10, flex: 1 }}>
-          <View
-            style={{
-              height: 35,
-              width: 35,
-              borderRadius: 30,
-              backgroundColor: theme.colors.grey5,
-            }}
-          ></View>
+          <Image
+            source={{ uri: item.poster.photoUrl }}
+            style={{ height: 35, width: 35, borderRadius: 35 }}
+          />
+
           <LabelText
             title={item.poster.name}
             style={{ ...globalStyles.font14Semibold }}
@@ -78,12 +69,7 @@ export const JobOverview = ({ item }: { item: JobOverviewProps }) => {
         <View
           style={{
             backgroundColor: theme.colors.grey6,
-            paddingHorizontal: 30,
-            flex: 1,
-            //   paddingVertical: 8,
-            height: 45,
-            borderRadius: 50,
-            ...globalStyles.allCenter,
+            ...styles.openClosedBtn,
           }}
         >
           <LabelText
@@ -96,16 +82,11 @@ export const JobOverview = ({ item }: { item: JobOverviewProps }) => {
             onPress={() => openJobSheet(item.id)}
             disabled={item.status !== "open"}
             style={{
-              ...globalStyles.flexRowCenter,
-              gap: 5,
-              flex: 2,
-              height: 45,
-              borderRadius: 50,
               backgroundColor:
                 item.status !== "open"
                   ? theme.colors.disabled
                   : theme.colors.primary,
-              paddingHorizontal: 15,
+              ...styles.detailsBtn,
             }}
           >
             <LabelText title="Details" style={{ color: "#fff" }} />
@@ -117,4 +98,27 @@ export const JobOverview = ({ item }: { item: JobOverviewProps }) => {
   );
 };
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    borderRadius: 20,
+    backgroundColor: "#fff",
+    padding: 15,
+  },
+  openClosedBtn: {
+    paddingHorizontal: 30,
+    flex: 1,
+    //   paddingVertical: 8,
+    height: 45,
+    borderRadius: 50,
+    ...globalStyles.allCenter,
+  },
+  detailsBtn: {
+    ...globalStyles.flexRowCenter,
+    gap: 5,
+    flex: 2,
+    height: 45,
+    borderRadius: 50,
+
+    paddingHorizontal: 15,
+  },
+});

@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ScreenLayout } from "../../components/layout/ScreenLayout";
 import { Vspacer } from "../../components/Vspacer";
 import { globalStyles } from "../../constants/styles";
@@ -22,10 +22,16 @@ import { PopularJobsHeader } from "../../components/home/PopularJobsHeader";
 import Octicons from "@expo/vector-icons/Octicons";
 import { jobs } from "../../constants/data";
 import { JobOverview } from "../../components/JobOverview";
+import DisclaimerModal from "../../modals/DisclaimerModal";
 
 const HomeScreen = () => {
   const user = useSelector(selectUser);
   const { theme } = useTheme();
+  const [isModalVisible, setModalVisible] = useState(false);
+
+  useEffect(() => {
+    setModalVisible(true);
+  }, []);
 
   return (
     <ScreenLayout>
@@ -62,6 +68,10 @@ const HomeScreen = () => {
           </View>
           <Vspacer size={100} />
         </ScrollView>
+        <DisclaimerModal
+          visible={isModalVisible}
+          onClose={() => setModalVisible(false)}
+        />
       </View>
     </ScreenLayout>
   );

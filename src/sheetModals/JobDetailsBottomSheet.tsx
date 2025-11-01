@@ -7,6 +7,7 @@ import {
   Platform,
   Pressable,
   Image,
+  StyleSheet,
 } from "react-native";
 import BottomSheet, {
   BottomSheetBackdrop,
@@ -136,12 +137,8 @@ export const JobDetailsBottomSheet = () => {
               <Vspacer size={2} />
               <View
                 style={{
-                  paddingHorizontal: 20,
-                  paddingVertical: 8,
-                  borderRadius: 50,
-                  borderWidth: 0.5,
                   borderColor: theme.colors.grey3,
-                  alignSelf: "flex-start",
+                  ...style.categoryBox,
                 }}
               >
                 <LabelText
@@ -206,3 +203,14 @@ export const JobDetailsBottomSheet = () => {
     </BottomSheetModal>
   );
 };
+
+const style = StyleSheet.create({
+  categoryBox: {
+    paddingHorizontal: 20,
+    paddingVertical: 8,
+    borderRadius: 50,
+    borderWidth: 0.5,
+
+    alignSelf: "flex-start",
+  },
+});
