@@ -9,6 +9,7 @@ import { useFonts } from "expo-font";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import * as SplashScreen from "expo-splash-screen";
 
 const theme = createTheme({
   lightColors: {
@@ -16,6 +17,8 @@ const theme = createTheme({
     negative5: "#FF6666",
   },
 });
+
+SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -33,7 +36,7 @@ export default function App() {
         <SafeAreaProvider>
           <GestureHandlerRootView>
             <BottomSheetModalProvider>
-              <NavigationContainer>
+              <NavigationContainer onReady={() => SplashScreen.hide()}>
                 <RootNavigator />
               </NavigationContainer>
             </BottomSheetModalProvider>
